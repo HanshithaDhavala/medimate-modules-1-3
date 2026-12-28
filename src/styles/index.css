@@ -1,0 +1,237 @@
+@import "tailwindcss" source(none);
+@source "../";
+
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url("@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Noto Telugu";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("@fontsource-variable/noto-sans-telugu/files/noto-sans-telugu-telugu-wght-normal.woff2") format("woff2");
+  unicode-range: U+0C00-0C7F, U+200C-200D;
+}
+@font-face {
+  font-family: "Noto Hindi";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("@fontsource-variable/noto-sans-devanagari/files/noto-sans-devanagari-devanagari-wght-normal.woff2") format("woff2");
+  unicode-range: U+0900-097F, U+200C-200D;
+}
+
+:root {
+  font: 500 20px/1.5 "DM Sans", "Noto Telugu", "Noto Hindi", sans-serif;
+  color-scheme: light;
+  --paper: #fff;
+  --base: #eff8fc;
+  --sky: #f8fcff;
+  --tide: #d6f2f0;
+  --wave: #d4eaf9;
+  --ink: #102f45;
+  --muted: #425c70;
+  --brand: #007e74;
+  --deep: #006d64;
+  --on-brand: #fff;
+  --soft: #e7f7f4;
+  --hover: #eff7f9;
+  --line: #cfdee5;
+  --faint: #e0ebf0;
+  --subtle: #f4f9fc;
+  --gold: #f5ae2a;
+  --warning: #fff6e3;
+  --warning-ink: #714500;
+  --error: #a52e27;
+  --focus: #1c59c3;
+  --shadow: 0 16px 56px rgb(24 79 102 / .08), 0 2px 6px rgb(24 79 102 / .025);
+}
+:root[data-size="18"] { font-size: 18px }
+:root[data-size="22"] { font-size: 22px }
+:root[data-size="24"] { font-size: 24px }
+:root[data-size="28"] { font-size: 28px }
+:root[data-size="32"] { font-size: 32px }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #152e39;
+  --base: #0b1c26;
+  --sky: #0e242d;
+  --tide: #0e343b;
+  --wave: #113047;
+  --ink: #effbff;
+  --muted: #c0d4df;
+  --brand: #6ee6d3;
+  --deep: #91efdf;
+  --on-brand: #062b2b;
+  --soft: #174742;
+  --hover: #203d4a;
+  --line: #557481;
+  --faint: #315160;
+  --subtle: #112632;
+  --warning: #3d3521;
+  --warning-ink: #ffe4ac;
+  --error: #ffbbae;
+  --focus: #ffcd58;
+}
+:root[data-theme="contrast"] {
+  color-scheme: dark;
+  --paper: #000;
+  --base: #000;
+  --sky: #000;
+  --tide: #000;
+  --wave: #000;
+  --ink: #fff;
+  --muted: #fff;
+  --brand: #ffef42;
+  --deep: #ffef42;
+  --on-brand: #000;
+  --soft: #111;
+  --hover: #252525;
+  --line: #fff;
+  --faint: #fff;
+  --subtle: #000;
+  --warning: #000;
+  --warning-ink: #ffef42;
+  --error: #ffcd7b;
+  --focus: #57f8ff;
+}
+body { color: var(--ink); background: var(--base); min-width: 0 }
+button, a, input { -webkit-tap-highlight-color: transparent; touch-action: manipulation }
+button, a { cursor: pointer; transition: background-color .16s, color .16s, box-shadow .16s, transform .16s }
+button { min-height: 48px; min-width: 48px; font-weight: 680; line-height: 1.35; color: inherit }
+button:disabled { cursor: default; color: var(--muted); opacity: .65 }
+button:active:not(:disabled) { transform: translateY(1px) }
+:where(button, input, a):focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; z-index: 2 }
+h1:focus { outline: none }
+h1, h2, p, button, label, dt, dd, a, strong { overflow-wrap: anywhere }
+svg { flex-shrink: 0 }
+.app-shell {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+  position: relative;
+  background: radial-gradient(ellipse at 17% 30%, var(--sky), transparent 60%),
+    linear-gradient(110deg, var(--base), var(--sky) 60%, var(--base));
+}
+.app-shell::before, .app-shell::after {
+  content: "";
+  z-index: -1;
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+}
+.app-shell::before {
+  background: radial-gradient(ellipse 80% 44% at 103% 113%, var(--wave) 99.7%, transparent 100%);
+  opacity: .55;
+}
+.app-shell::after {
+  background: radial-gradient(ellipse 76% 43% at -16% 111%, var(--tide) 99.7%, transparent 100%);
+  opacity: .69;
+}
+.site-header { background: var(--paper); border-bottom: 1px solid var(--faint) }
+.topbar { margin: auto; max-width: 1450px; padding: 20px clamp(24px,5vw,80px); gap: 24px }
+.brand { flex-shrink: 0; gap: 10px; font-size: max(30px, 1.58rem); line-height: 1.1; font-weight: 820; letter-spacing: -.055em }
+.brand span span { color: var(--brand) }
+.brand img { width: 1.48em; height: 1.48em }
+.tools { gap: 14px; font-size: max(18px, .94rem) }
+.tool, .group-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  min-height: 52px;
+}
+.tool { gap: 10px; padding: 0 16px }
+.theme-control { padding: 0; width: 52px }
+.group-control button {
+  align-self: stretch;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 5px 14px;
+  border-radius: 13px 0 0 13px;
+}
+.group-control button + button { position: relative; border-radius: 0 13px 13px 0 }
+.group-control button + button::before {
+  content: ""; position: absolute; background: var(--line); height: 54%; width: 1px; left: 0;
+}
+.size-control button { font-weight: 700; font-size: max(19px, 1rem); min-width: 53px; padding: 4px 9px }
+.size-control button + button { font-size: max(21px, 1.12rem) }
+.speak-control { background: var(--soft); border-color: transparent; color: var(--deep) }
+.speak-control button:first-child { padding-left: 17px }
+.speak-control button + button { padding: 0 9px; min-width: 44px }
+.speak-control button + button::before { background: currentColor; opacity: .3 }
+:root[data-theme="contrast"] :is(.speak-control,.warning,.notice) { border: 2px solid currentColor }
+.dismiss { display: inline-grid; flex: none; place-items: center; border-radius: 50% }
+.status-region { display: grid; justify-items: center }
+.notice {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--warning); color: var(--warning-ink); margin-top: 16px;
+  padding: 12px 18px; border-radius: 16px; width: min(92%, 950px);
+}
+.stage {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: clamp(36px,6vh,90px) 4.6vw;
+}
+.welcome-card {
+  width: 100%;
+  max-width: 1180px;
+  background: var(--paper);
+  border: 1px solid var(--faint);
+  border-radius: 34px;
+  box-shadow: var(--shadow);
+  padding: clamp(45px,4.8vw,74px) clamp(46px,5vw,76px);
+}
+.hero, .guide {
+  display: grid;
+  grid-template-columns: minmax(0, .91fr) minmax(0, 1.09fr);
+  align-content: center;
+  column-gap: 4%;
+}
+.progress-label {
+  display: flex; align-items: center; gap: 14px;
+  font-size: max(.92rem,18px); color: var(--deep); font-weight: 700;
+}
+.markers { gap: 7px }
+.markers i { width: 32px; height: 8px; background-color: var(--line); border-radius: 8px }
+.markers i.reached { background: var(--brand) }
+h1 { font-size: clamp(2.08rem, 4vw, 2.85rem); font-weight: 780; line-height: 1.08; letter-spacing: -.048em; margin-top: 24px }
+.hello { font-size: clamp(2.65rem, 5.15vw, 3.72rem); font-weight: 760; line-height: 1.06; margin-top: clamp(22px,2vw,30px) }
+.hello span { display: block }
+.hello .name { position: relative; color: var(--brand); width: fit-content; letter-spacing: -.058em; font-weight: 820 }
+.name svg { position: absolute; color: var(--gold); width: .56em; right: -.54em; top: -.02em }
+:root:is(:lang(te),:lang(hi)) h1 { line-height: 1.35; letter-spacing: -.025em; font-size: clamp(1.75rem, 3.3vw, 2.5rem) }
+:root:is(:lang(te),:lang(hi)) .name { font-size: 1.3em }
+:root:is(:lang(te),:lang(hi)) button { line-height: 1.55 }
+.lead { color: var(--muted); font-size: max(20px, 1.14rem); line-height: 1.52; margin-top: 19px; font-weight: 480; text-wrap: pretty }
+.hero .lead { max-width: 20em }
+.actions { display: grid; align-content: start; gap: 14px; margin-top: clamp(26px,2.4vw,38px); max-width: 405px }
+.primary, .secondary, .back {
+  border-radius: 16px;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: max(64px,3.35rem); gap: 14px; font-weight: 700;
+  padding: 12px 20px; font-size: max(19px,1.06rem);
+  text-align: center;
+}
+.primary {
+  background: var(--brand); color: var(--on-brand);
+  box-shadow: 0 5px 11px rgb(0 119 107 / .13);
+}
+.secondary { background: var(--paper); border: 2px solid var(--brand); color: var(--deep) }
+.primary svg, .secondary svg { width: 1.18em; height: 1.18em; stroke-width: 2.2 }
+.back { color: var(--deep); min-height: 48px; font-size: 1rem; padding: 10px 14px }
+.welcome-art { grid-column: 2; grid-row: 1 / 5; margin: 0 -5% 0 -2%; align-self: center; pointer-events: none }
+.welcome-art img { display: block; width: 100%; height: auto; border-radius: 30px }
+:root[data-theme="light"] .welcome-art img { mask-image: linear-gradient(90deg, transparent, #000 2%, #000 98%, transparent),linear-gradient(0deg, transparent, #000 5%, #000 98%, transparent); mask-composite: intersect }
+.safety-note {
+  gap: 10px; margin-top: clamp(24px,3.75vh,42px); color: var(--muted);
+  font-size: max(18px,.92rem); font-weight: 520;
+}
+.safety-note svg { color: var(--deep) }

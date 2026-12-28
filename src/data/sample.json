@@ -1,0 +1,27 @@
+{
+  "id": "paracetamol-adult-oral-tablet",
+  "generic": "Paracetamol",
+  "source": "https://www.nhs.uk/medicines/paracetamol-for-adults/",
+  "lastChecked": "2026-12-28",
+  "en": {
+    "ingredient": "Paracetamol",
+    "use": "Helps relieve pain and reduce fever.",
+    "food": "Adult paracetamol tablets can be taken with or without food.",
+    "effects": "Side effects are very rare when used correctly.",
+    "warning": "Do not take two medicines containing paracetamol at the same time. Ask a pharmacist to check the ingredients if you are unsure."
+  },
+  "te": {
+    "ingredient": "పారాసిటమాల్",
+    "use": "నొప్పి, జ్వరం తగ్గించడానికి ఉపయోగపడుతుంది.",
+    "food": "పెద్దలు పారాసిటమాల్ మాత్రలను ఆహారంతో లేదా ఆహారం లేకుండా తీసుకోవచ్చు.",
+    "effects": "సరిగ్గా వాడినప్పుడు దుష్ప్రభావాలు చాలా అరుదు.",
+    "warning": "పారాసిటమాల్ ఉన్న రెండు మందులను ఒకేసారి తీసుకోకండి. సందేహం ఉంటే మందుల్లో ఏముందో ఫార్మసిస్ట్‌ను అడగండి."
+  },
+  "hi": {
+    "ingredient": "पैरासिटामोल",
+    "use": "दर्द और बुखार कम करने में मदद करती है।",
+    "food": "वयस्क पैरासिटामोल की गोली खाने के साथ या बिना खाए ले सकते हैं।",
+    "effects": "सही तरीके से लेने पर दुष्प्रभाव बहुत कम होते हैं।",
+    "warning": "पैरासिटामोल वाली दो दवाएँ एक साथ न लें। संदेह हो तो फ़ार्मासिस्ट से दवाओं की सामग्री जाँचने को कहें।"
+  }
+}
